@@ -33,8 +33,7 @@ insert(3, 300)        //F(3,5)=3 % 5 = 3
 insert(317, 500)      //F(3,5)=317 % 5 = 2
 insert(1_000_000, 700)//F(3,5)=1_000_000 % 5 = 0
 ```
-![[hash_table.png]]
-
+![alt](https://github.com/yeaahYEAHH/map/blob/master/src/hash_table.png)
 # Коллизии
 ```go
  // insert(key, value)
@@ -51,57 +50,55 @@ insert(1_000_003, 700)//F(3,5)= 1_000_000 % 5 = 3
 + *Метод цепочек*
 + *Метод отрытой адресации*
 
-> Если хэш-таблица не будет расширяться, то коллизий будет все больше и больше! Из-за чего и существует *[[#Load factor|[load factor](https://github.com/yeaahYEAHH/map/wiki/_new#Load%20factor)]]* с [[#Переиндексация|[переиндексацией](https://github.com/yeaahYEAHH/map/wiki/_new#%D0%9F%D0%B5%D1%80%D0%B5%D0%B8%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%B0%D1%86%D0%B8%D1%8F)]]
-
+> Если хэш-таблица не будет расширяться, то коллизий будет все больше и больше! Из-за чего и существует load factor с переиндексацией
 ## Метод цепочек
 
 > — это способ обработки коллизий в хеш-таблицах, при котором все элементы с одинаковым хеш-кодом хранятся в одной ячейке массива, но не заменяют друг друга, а образуют “цепочку”.
 
 В качестве цепочек можно использовать не только связанные списки, но и массивы, деревья, другие хэш-таблицы, т.п
 
-### Пример через [[Связанный список| [связанный список](https://github.com/yeaahYEAHH/map/wiki/%D0%A1%D0%B2%D1%8F%D0%B7%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA)]]
+### Пример через связанный список
 
 ```js
 HashTable table(5);
 ```
-![[chaionmethod.png]]
+![alt](https://github.com/yeaahYEAHH/map/blob/master/src/chaionmethod.png)
 ```go
 table.insert(5, 200); //5%4=1
 table.insert(3, 300); //3%4=3
 ```
-![[hash_table_add.png]]
+![alt](github.com/yeaahYEAHH/map/blob/master/src/hash_table_add.png)
 ```go
 table.insert(9, 900); //9%4=1
 ```
-![[hash_table_collisia.png]]
+![alt](https://github.com/yeaahYEAHH/map/blob/master/src/hash_table_add.png)
 ```go
 table.find(9); //9%4=1
 ```
-![[hash_table_find.png]]
+![alt](https://github.com/yeaahYEAHH/map/blob/master/src/hash_table_add.png)
 ```go
 table.remove(9); //9%4=1
 ```
-![[hash_table_remove.png]]
+![alt](https://github.com/yeaahYEAHH/map/blob/master/src/hash_table_add.png)
 
-> Сейчас [[#Load factor|[load factor](https://github.com/yeaahYEAHH/map/wiki/_new#Load%20factor)]] у хэш-таблицы `table` (3/4) = 0.75, необходима **[[#Переиндексация|[переиндексация](https://github.com/yeaahYEAHH/map/wiki/_new#%D0%9F%D0%B5%D1%80%D0%B5%D0%B8%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%B0%D1%86%D0%B8%D1%8F)]]**
+> Сейчас load factor у хэш-таблицы `table` (3/4) = 0.75, необходима переиндексация
 ```go
 table.find(9); //9%8=1
 table.find(5); //5%8=5
 table.find(3); //3%8=3
 ```
-![[hash_table_index.png]]
+![alt](https://github.com/yeaahYEAHH/map/blob/master/src/hash_table_index.png)
 
-### Пример через [[Двухсвязный список| [двухсвязанный список](https://github.com/yeaahYEAHH/map/wiki/%D0%94%D0%B2%D1%83%D1%85%D1%81%D0%B2%D1%8F%D0%B7%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA)]]
-![[Pasted image 20260410164929.png]]
+### Пример через двухсвязанный список
+![alt](https://github.com/yeaahYEAHH/map/blob/master/src/hash_table_with_double_linked_list.png)
 
-### Пример через [[Двухсвязный список| [двухсвязанный список](https://github.com/yeaahYEAHH/map/wiki/%D0%94%D0%B2%D1%83%D1%85%D1%81%D0%B2%D1%8F%D0%B7%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA)]] с хешированием индекса 
-![[Pasted image 20260410165021.png]]
+### Пример через двухсвязанный список с хешированием индекса 
+![alt](https://github.com/yeaahYEAHH/map/blob/master/src/hash_table_with_double_linked_list_hashing.png)
 
 ## Метод отрытой адресации
 >  — это способ разрешения коллизий в хеш-таблицах, при котором все элементы хранятся непосредственно в массиве, без использования дополнительных структур.
 
-Если при вставке элемент попадает в уже занятую ячейку, то вместо создания цепочки происходит **[[#^58b6e4|[пробирование](https://github.com/yeaahYEAHH/map/wiki/_new#^58b6e4)]]**.
-
+Если при вставке элемент попадает в уже занятую ячейку, то вместо создания цепочки происходит пробирование
 
 ```go
 HashTable table(5);
@@ -113,7 +110,7 @@ table.insert(3, 300); //3%4=3
 table.insert(9, 900); //9%4=1
 ```
 ![[Pasted image 20260410170032.png]]
->Итоговая таблица уже требует **[[#Переиндексация|[переиндексацию](https://github.com/yeaahYEAHH/map/wiki/_new#%D0%9F%D0%B5%D1%80%D0%B5%D0%B8%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%B0%D1%86%D0%B8%D1%8F)]]**
+>Итоговая таблица уже требует переиндексацию
 ![[Pasted image 20260410170055.png]]
 
 ```go
