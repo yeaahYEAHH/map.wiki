@@ -119,7 +119,7 @@ table.insert(9, 900); //9%4=1
 ```go
 table.remove(9, 900); //9%4=1
 ```
-![[Pasted image 20260410170938.png]]
+![alt](https://github.com/yeaahYEAHH/map/blob/master/src/hash_table_open_address_remove.png)
 
 > [!warning] Важно!
 > Надо знать что при удалении из такой хэш-таблицы, удаляемый элемент надо помечать, либо сдвигать **элементы с коллизиями**
