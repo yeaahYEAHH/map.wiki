@@ -1,5 +1,5 @@
 <!-- obsidian --><blockquote>
-<p>— реализация концепции <a class="internal-link" href="Словарь" data-href="Словарь" aria-label="Словарь" data-tooltip-position="top">словаря</a> через <strong>ассоциативный массив <a class="internal-link" href="Хэш таблицы" data-href="Хэш таблицы" aria-label="Хэш таблицы" data-tooltip-position="top">(хэш таблица)</a></strong></p>
+<p>— реализация концепции <a class="internal-link" href="Словарь (map)" data-href="Словарь (map)" aria-label="Словарь" data-tooltip-position="top">словаря</a> через <strong>ассоциативный массив <a class="internal-link" href="Хэш таблицы" data-href="Хэш таблицы" aria-label="Хэш таблицы" data-tooltip-position="top">(хэш таблица)</a></strong></p>
 </blockquote>
 <h2 data-heading="Объявление">Объявление</h2>
 <pre><code class="language-go">var m map[K]V
