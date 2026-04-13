@@ -1,4 +1,4 @@
-&mdash; реализация концепции [словаря](https://github.com/yeaahYEAHH/map/wiki/%D0%A1%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8C-(map) через **ассоциативный массив [(хэш таблица)](https://github.com/yeaahYEAHH/map/wiki/%D0%A5%D1%8D%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-(hash%E2%80%90table))**
+&mdash; реализация концепции [словаря](https://github.com/yeaahYEAHH/map/wiki/%D0%A1%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8C-(map)) через **ассоциативный массив [(хэш таблица)](https://github.com/yeaahYEAHH/map/wiki/%D0%A5%D1%8D%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-(hash%E2%80%90table))**
 
 ## Объявление
 
