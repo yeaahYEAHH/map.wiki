@@ -111,9 +111,10 @@ table.insert(5, 500); //5%4=1
 table.insert(3, 300); //3%4=3
 table.insert(9, 900); //9%4=1
 ```
-![alt](https://github.com/yeaahYEAHH/map/blob/master/srchash_table_open_address_add.png.png)
+
+![alt](https://github.com/yeaahYEAHH/map/blob/master/src/hash_table_open_address_add.png)
 >Итоговая таблица уже требует переиндексацию
-![[Pasted image 20260410170055.png]]
+![alt](https://github.com/yeaahYEAHH/map/blob/master/src/hash_table_open_address_total.png)
 
 ```go
 table.remove(9, 900); //9%4=1
