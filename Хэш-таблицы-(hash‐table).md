@@ -95,6 +95,8 @@ table.find(3); //3%8=3
 ### Пример через двухсвязанный список с хешированием индекса 
 ![alt](https://github.com/yeaahYEAHH/map/blob/master/src/hash_table_with_double_linked_list_hashing.png)
 
+---
+
 ## Метод отрытой адресации
 >  — это способ разрешения коллизий в хеш-таблицах, при котором все элементы хранятся непосредственно в массиве, без использования дополнительных структур.
 
@@ -104,12 +106,12 @@ table.find(3); //3%8=3
 HashTable table(5);
 table.insert(5, 500); //5%4=1
 ```
-![[Pasted image 20260410165736.png]]
+![alt](https://github.com/yeaahYEAHH/map/blob/master/src/hash_table_open_address.png)
 ```go
 table.insert(3, 300); //3%4=3
 table.insert(9, 900); //9%4=1
 ```
-![[Pasted image 20260410170032.png]]
+![alt](https://github.com/yeaahYEAHH/map/blob/master/srchash_table_open_address_add.png.png)
 >Итоговая таблица уже требует переиндексацию
 ![[Pasted image 20260410170055.png]]
 
